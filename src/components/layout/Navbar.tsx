@@ -36,7 +36,7 @@ export function Navbar() {
           </button>
         </div>
       </div>
-      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className={isOpen ? "site-container flex max-h-[calc(100svh-var(--header-height))] flex-col gap-1 overflow-y-auto border-t border-[#e1e5de] py-4 lg:hidden" : "hidden"}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className={isOpen ? "site-container flex max-h-[calc(100svh-var(--header-height))] flex-col gap-1 overflow-y-auto border-t border-[#e1e5de] bg-white py-4 lg:hidden" : "hidden"}>
         {navItems.map((item) => <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined} className={`rounded-lg px-3 py-3 text-base font-medium ${pathname === item.href ? "bg-[#e9eee6]" : "hover:bg-[#f0f2ec]"}`}>{item.label}</Link>)}
         <Link href="/contact" onClick={closeMenu} className="site-button mt-3 rounded-full">Talk about your practice <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </nav>

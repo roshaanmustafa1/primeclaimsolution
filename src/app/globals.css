@@ -222,6 +222,22 @@ section[id], main[id] { scroll-margin-top: 6.5rem; }
   }
 }
 
+/* Mobile: solid header when scrolled (no floating pill). The floating
+   pill relies on the ::before pseudo-element for its background, which
+   renders transparent on some mobile browsers — so the header element
+   itself gets a solid white background and the pill inset/offset is
+   removed below the lg breakpoint. */
+@media (max-width: 1023px) {
+  .site-header-floating {
+    transform: translateY(0);
+    background-color: #ffffff;
+  }
+  .site-header-floating::before {
+    inset: 0;
+    border-radius: 0;
+  }
+}
+
 @keyframes content-enter {
   from { opacity: 0; transform: translate3d(0, 48px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
