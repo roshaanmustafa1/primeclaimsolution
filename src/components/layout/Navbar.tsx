@@ -11,9 +11,8 @@ import { useScrollPosition } from "@/hooks/useScrollPosition"
 export function Navbar() {
   const { isScrolled } = useScrollPosition(16, 4)
   const pathname = usePathname()
-  const [openPath, setOpenPath] = useState<string | null>(null)
-  const isOpen = openPath === pathname
-  const closeMenu = () => setOpenPath(null)
+  const [isOpen, setIsOpen] = useState(false)
+  const closeMenu = () => setIsOpen(false)
 
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-40 border-b border-[#d9dfd5] ${isScrolled ? `site-header-floating border-b-transparent ${isOpen ? "site-header-expanded" : ""}` : isOpen ? "bg-white shadow-[0_4px_24px_-16px_#193c4330]" : "bg-transparent"}`}>
@@ -31,12 +30,12 @@ export function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-3 ">
           <Link href="/contact" onClick={closeMenu} className="site-button hidden shrink-0 whitespace-nowrap rounded-full sm:inline-flex">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          <button type="button" aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setOpenPath(isOpen ? null : pathname)} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className="rounded-full border border-[#dce2d7] p-2.5 text-[#193c43] hover:bg-[#f0f2ec] lg:hidden">
+          <button type="button" aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setIsOpen((open) => !open)} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className="rounded-full border border-[#dce2d7] p-2.5 text-[#193c43] hover:bg-[#f0f2ec] lg:hidden">
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
-      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className={isOpen ? "site-container flex max-h-[calc(100svh-var(--header-height))] flex-col gap-1 overflow-y-auto border-t border-[#e1e5de] py-4 lg:hidden" : "hidden"}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className={isOpen ? "site-container flex max-h-[calc(100svh-var(--header-height))] flex-col gap-1 overflow-y-auto border-t border-[#e1e5de] bg-white py-4 lg:hidden" : "hidden"}>
         {navItems.map((item) => <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined} className={`rounded-lg px-3 py-3 text-base font-medium ${pathname === item.href ? "bg-[#e9eee6]" : "hover:bg-[#f0f2ec]"}`}>{item.label}</Link>)}
         <Link href="/contact" onClick={closeMenu} className="site-button mt-3 rounded-full">Talk about your practice <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </nav>
