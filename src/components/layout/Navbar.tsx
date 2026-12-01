@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 import { Brand } from "@/components/shared/Brand"
 import { navItems } from "@/config/site"
@@ -13,11 +13,6 @@ export function Navbar() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const closeMenu = () => setIsOpen(false)
-
-  // Auto-close the mobile menu when the route changes.
-  useEffect(() => {
-    setIsOpen(false)
-  }, [pathname])
 
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-40 border-b border-[#d9dfd5] ${isScrolled ? `site-header-floating border-b-transparent ${isOpen ? "site-header-expanded" : ""}` : isOpen ? "bg-white shadow-[0_4px_24px_-16px_#193c4330]" : "bg-transparent"}`}>
