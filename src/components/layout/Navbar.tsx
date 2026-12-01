@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 import { Brand } from "@/components/shared/Brand"
 import { navItems } from "@/config/site"
@@ -11,9 +11,13 @@ import { useScrollPosition } from "@/hooks/useScrollPosition"
 export function Navbar() {
   const { isScrolled } = useScrollPosition(16, 4)
   const pathname = usePathname()
-  const [openPath, setOpenPath] = useState<string | null>(null)
-  const isOpen = openPath === pathname
-  const closeMenu = () => setOpenPath(null)
+  const [isOpen, setIsOpen] = useState(false)
+  const closeMenu = () => setIsOpen(false)
+
+  // Auto-close the mobile menu when the route changes.
+  useEffect(() => {
+    setIsOpen(false)
+  }, [pathname])
 
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-40 border-b border-[#d9dfd5] ${isScrolled ? `site-header-floating border-b-transparent ${isOpen ? "site-header-expanded" : ""}` : isOpen ? "bg-white shadow-[0_4px_24px_-16px_#193c4330]" : "bg-transparent"}`}>
@@ -31,7 +35,7 @@ export function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-3 ">
           <Link href="/contact" onClick={closeMenu} className="site-button hidden shrink-0 whitespace-nowrap rounded-full sm:inline-flex">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          <button type="button" aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setOpenPath(isOpen ? null : pathname)} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className="rounded-full border border-[#dce2d7] p-2.5 text-[#193c43] hover:bg-[#f0f2ec] lg:hidden">
+          <button type="button" aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close navigation" : "Open navigation"} onClick={() => setIsOpen((open) => !open)} onKeyDown={(event) => { if (event.key === "Escape") closeMenu() }} className="rounded-full border border-[#dce2d7] p-2.5 text-[#193c43] hover:bg-[#f0f2ec] lg:hidden">
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
