@@ -27,10 +27,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: [
-      { url: brandAssets.icon, type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
-      { url: brandAssets.iconDark, type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
-    ],
+    // favicon.ico + icon.png come from src/app (file convention); Google needs a crawlable, non-white icon.
     apple: { url: brandAssets.touchIcon, sizes: "512x512", type: "image/png" },
   },
   keywords: [
